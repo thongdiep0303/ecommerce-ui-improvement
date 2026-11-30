@@ -1,50 +1,41 @@
-# AI_USAGE – Ghi nhận sử dụng AI cho bài tập ASP.NET Core MVC
+# AI_USAGE – Khai báo sử dụng AI cho bài tập ASP.NET Core MVC
 
 **Sinh viên:** Diệp Hiển Thông – 31241026737
-**Công cụ AI:** Claude (Anthropic), hai phiên làm việc ngày 29/11/2026
 **Phạm vi:** thư mục `ASP-CORE/` của repository `ecommerce-ui-improvement`
+**Công cụ AI:** Claude (Anthropic) – ba phiên làm việc ngày 29/11/2026 và 30/11/2026; ChatGPT (OpenAI) – hỗ trợ bước publish lên Somee.
 
-> Nếu repository đã có `AI_USAGE.md` ở thư mục gốc, hãy chép mục dưới đây vào file đó dưới tiêu đề "Bài tập cá nhân ASP.NET Core MVC". Claude không đọc được repository nên chưa cập nhật file gốc.
+## 1. Những phần AI hỗ trợ
 
-## 1. Những phần Claude hỗ trợ
-
-| Hạng mục | Claude đã làm |
+| Hạng mục | Nội dung AI hỗ trợ |
 |---|---|
-| Phân tích đề | Đọc 41 trang đề bài, lập danh sách 50 vị trí [Hình x.y] và 7 ảnh bắt buộc ở mục 14, lập checklist đối chiếu |
-| Mã nguồn | Soạn các file Models, Validation, Extension, Data/ApplicationDbContext, Program.cs, MoviesController, GenresController, Views/Movies/*, Views/Genres/*, _LoginPartial.cshtml, custom.css theo code mẫu của đề; thay `MSSV_HoVaTen` bằng namespace `_31241026737_DiepHienThong` |
-| Rà soát lỗi | Phát hiện và sửa: (1) namespace không hợp lệ do tên project bắt đầu bằng số; (2) `EmailServiceNew` tạo `MailMessage` ngoài `try` gây lỗi 500 khi chưa cấu hình Email; (3) xóa Genre đang có Movie gây lỗi khóa ngoại; (4) trang Index dạng lưới mất các link quản lý |
-| Bảo mật | `.gitignore` loại trừ `appsettings.json`, `bin/`, `obj/`, `publish/`; tạo `appsettings.example.json` không chứa thông tin thật |
+| Phân tích đề | Đọc đề bài 41 trang, lập danh sách vị trí ảnh minh chứng và checklist đối chiếu |
+| Mã nguồn tham chiếu | Soạn code tham chiếu cho Models, Validation, Extension, ApplicationDbContext, Program.cs, MoviesController, GenresController, Views/Movies, Views/Genres, _LoginPartial, _Layout theo code mẫu của đề; thay `MSSV_HoVaTen` bằng namespace `_31241026737_DiepHienThong` |
+| Rà soát lỗi code mẫu | Chỉ ra và đề xuất cách sửa: (1) namespace không hợp lệ do tên project bắt đầu bằng số; (2) `EmailServiceNew` tạo `MailMessage` ngoài `try` gây lỗi 500 khi chưa cấu hình Email; (3) xóa Genre đang có Movie gây lỗi khóa ngoại; (4) trang Index dạng lưới mất các liên kết quản lý |
+| Bảo mật | Đề xuất `.gitignore` loại trừ `appsettings.json`, `bin/`, `obj/`, thư mục publish, file nén; tạo `appsettings.example.json` không chứa thông tin thật |
+| Tài nguyên | Ảnh mặc định `no-image.jpg` và 5 ảnh poster minh họa tự vẽ bằng script (không dùng poster phim thật) |
+| Báo cáo | Dựng khung báo cáo; ở phiên 30/11/2026 chuẩn hóa định dạng (chú thích hình/bảng, căn lề, bảng, ngắt trang), viết lại các đoạn mô tả theo đúng ảnh minh chứng em đã chụp, che mật khẩu ứng dụng Gmail còn lộ trong Hình 9.1 |
+| Triển khai | Phân tích bản publish (`MovieStore_Publish.zip`, khoảng 157 MB, 661 file) và xác định nguyên nhân khả dĩ khiến website trên Somee chưa chạy là vượt hạn mức 150 MB; tạo bản publish rút gọn khoảng 53 MB và hướng dẫn triển khai lại |
 | Tài liệu | README.md, CHECKLIST.md, AI_USAGE.md |
-| Báo cáo | Khung báo cáo Word theo định dạng bài nộp trước của sinh viên, gồm 57 ô chèn ảnh có hướng dẫn chụp; script `chen_anh_vao_word.py` tự chèn ảnh theo tên file |
-| Tài nguyên | Ảnh mặc định `wwwroot/images/no-image.jpg` (ảnh xám chữ "NO IMAGE" do script tạo) |
-| Phiên 2 – mã nguồn | Bổ sung các file của template để thư mục `SourceCode/` thành dự án đầy đủ: `.csproj` (net10.0, Nullable disable, RootNamespace, package 10.0.*), `launchSettings.json`, `_Layout.cshtml` (footer MSSV – Họ tên, menu Phim/Thể loại, Bootstrap qua CDN), `_ViewImports`, `_ViewStart`, `_ValidationScriptsPartial`, `HomeController`, `ErrorViewModel`, Views/Home, Error, `site.css`, `site.js` |
-| Phiên 2 – dữ liệu mẫu | 4 thể loại, 5 phim (README 5.5, `SeedData.sql`) và 5 ảnh poster minh họa tự vẽ bằng script (`wwwroot/images/posters/`), không dùng poster phim thật |
-| Phiên 2 – báo cáo | Xóa khung ghi chú, 57 khung ảnh nét đứt và các dòng "Cần chụp/Hướng dẫn"; bỏ viền 456 dòng code/lệnh (giữ font Consolas); thay mọi `[Cần bổ sung]` bằng nội dung thật hoặc ghi "chưa kiểm chứng"; điền Bảng 3 bằng dữ liệu dự kiến; viết lại Kết luận theo đúng trạng thái; viết lại `chen_anh_vao_word.py` cho định dạng chú thích mới |
 
-## 2. Những phần Claude KHÔNG thực hiện / chưa kiểm chứng
+## 2. Giới hạn của phần AI hỗ trợ
 
-Môi trường của Claude **không có .NET SDK**, không cài thêm được phần mềm và bị chặn mạng tới NuGet, trang tải .NET, Somee và GitHub. Ở phiên 2, cuộc trò chuyện cũng chưa được liên kết với máy tính của sinh viên nên Claude không dùng được Terminal, trình duyệt hay Computer Use trên máy đó. Vì vậy:
+- Môi trường của Claude không có .NET SDK và không truy cập được Somee, nên AI không build, không chạy, không kiểm thử ứng dụng và không triển khai website. Bản publish rút gọn do AI tạo bằng cách lược bỏ file từ bản publish của em, chưa được AI chạy thử.
+- AI không chụp và không tạo ảnh minh chứng. Toàn bộ ảnh trong báo cáo do em tự chụp trên máy; AI chỉ che phần mật khẩu trong Hình 9.1.
+- AI không commit, không push lên GitHub và không truy cập tài khoản Somee, Gmail của em.
 
-- Chưa chạy bất kỳ lệnh `dotnet` nào (new, add package, ef migrations, aspnet-codegenerator, build, run, publish).
-- **Mã nguồn chưa được biên dịch.** Code được viết và rà soát thủ công, có thể còn lỗi biên dịch nhỏ cần sửa trên máy.
-- Chưa tạo migration. Thư mục `Migrations/` phải do `dotnet ef` sinh trên máy sinh viên.
-- Chưa kết nối Somee, chưa tạo CSDL, chưa đăng ký user, chưa gửi email, chưa triển khai website.
-- **Không chụp ảnh minh chứng nào và không tạo ảnh hay log giả.** Mọi ảnh trong báo cáo do sinh viên tự chụp.
-- Không đọc README/AI_USAGE hiện có của repository, không commit, không push.
-- Không xác minh được URL website và URL GitHub, nên báo cáo chưa ghi URL Somee.
+## 3. Phần em tự thực hiện và kiểm tra
 
-## 3. Phần sinh viên tự thực hiện và kiểm tra (cập nhật sau khi làm)
-
-| Hạng mục | Đã làm | Ghi chú |
+| Hạng mục | Kết quả | Minh chứng |
 |---|---|---|
-| Tạo dự án bằng `dotnet new`, cài package/tool 10.0.* | [ ] | |
-| Đối chiếu code scaffold với code tham chiếu, build thành công | [ ] | Ghi lỗi build nếu có |
-| Tạo CSDL Somee, chạy 4 migration | [ ] | |
-| Kiểm thử CRUD Genre/Movie, upload ảnh | [ ] | |
-| Kiểm thử giỏ hàng, Checkout, email | [ ] | |
-| Publish và chạy trên Somee | [ ] | URL: |
-| Chụp 57 ảnh, chèn vào báo cáo, điền các mục [Cần bổ sung] | [ ] | |
-| Kiểm tra lại toàn bộ nội dung báo cáo trước khi nộp | [ ] | |
+| Cài môi trường, tạo dự án bằng `dotnet new mvc`, cài package/tool 10.0.* | Đã làm | Hình 1.1, 2.1–2.4 |
+| Tạo CSDL Somee, chạy 4 migration (InitialCreate, Movie, HoaDon, Shipping) | Đã làm | Hình 3.1–3.4, 4.3, 5.5, 8.1 |
+| Đăng ký, xác nhận tài khoản; kiểm tra dữ liệu bằng SSMS | Đã làm | Hình 4.4–4.7 |
+| Scaffold, đối chiếu code, build thành công | Đã làm | Hình 5.3, 6.1 |
+| Tạo thể loại, phim, upload ảnh | Đã làm (1 thể loại, 1 phim) | Hình 6.2, 7.3–7.6 |
+| Giỏ hàng, Checkout, email xác nhận | Đã làm | Hình 8.5, 9.2–9.4 |
+| Publish, tạo website Somee, upload | Đã làm; website chưa hoạt động | Hình 10.1–10.6 |
+| Nhập đủ ≥ 5 phim, ≥ 3 thể loại | Chưa | |
+| Đưa thư mục ASP-CORE lên GitHub | Chưa | |
 
 ## 4. Cam kết
 
