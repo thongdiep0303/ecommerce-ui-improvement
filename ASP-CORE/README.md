@@ -158,5 +158,5 @@ Xem [CHECKLIST.md](CHECKLIST.md). Mã nguồn trong thư mục này được so�
 
 ## 9. Liên kết
 
-- Repository: https://github.com/thongdiep0303/ecommerce-ui-improvement (thư mục `ASP-CORE/`)
-- Website trên Somee: `http://<site-name>.somee.com` *(cập nhật sau khi triển khai)*
+- Repository: [https://github.com/thongdiep0303/ecommerce-ui-improvement](https://github.com/thongdiep0303/ecommerce-ui-improvement) (thư mục `ASP-CORE/`)
+- Website trên Somee: [http://thongdiep31241026737.somee.com/](http://thongdiep31241026737.somee.com/)
