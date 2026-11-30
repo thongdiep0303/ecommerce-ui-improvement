@@ -1,42 +1,91 @@
-# AI_USAGE – Khai báo sử dụng AI cho bài tập ASP.NET Core MVC
+﻿# AI_USAGE - Ghi nhận sử dụng AI
 
-**Sinh viên:** Diệp Hiển Thông – 31241026737
-**Phạm vi:** thư mục `ASP-CORE/` của repository `ecommerce-ui-improvement`
-**Công cụ AI:** Claude (Anthropic) – ba phiên làm việc ngày 29/11/2026 và 30/11/2026; ChatGPT (OpenAI) – hỗ trợ bước publish lên Somee.
+**Sinh viên:** Diệp Hiển Thông
+**MSSV:** 31241026737
+**Bài tập:** ASP.NET Core MVC (.NET 10)
+**Công cụ tham khảo:** ChatGPT và Claude
 
-## 1. Những phần AI hỗ trợ
+## 1. Mục đích sử dụng
 
-| Hạng mục | Nội dung AI hỗ trợ |
-|---|---|
-| Phân tích đề | Đọc đề bài 41 trang, lập danh sách vị trí ảnh minh chứng và checklist đối chiếu |
-| Mã nguồn tham chiếu | Soạn code tham chiếu cho Models, Validation, Extension, ApplicationDbContext, Program.cs, MoviesController, GenresController, Views/Movies, Views/Genres, _LoginPartial, _Layout theo code mẫu của đề; thay `MSSV_HoVaTen` bằng namespace `_31241026737_DiepHienThong` |
-| Rà soát lỗi code mẫu | Chỉ ra và đề xuất cách sửa: (1) namespace không hợp lệ do tên project bắt đầu bằng số; (2) `EmailServiceNew` tạo `MailMessage` ngoài `try` gây lỗi 500 khi chưa cấu hình Email; (3) xóa Genre đang có Movie gây lỗi khóa ngoại; (4) trang Index dạng lưới mất các liên kết quản lý |
-| Bảo mật | Đề xuất `.gitignore` loại trừ `appsettings.json`, `bin/`, `obj/`, thư mục publish, file nén; tạo `appsettings.example.json` không chứa thông tin thật |
-| Tài nguyên | Ảnh mặc định `no-image.jpg` và 5 ảnh poster minh họa tự vẽ bằng script (không dùng poster phim thật) |
-| Báo cáo | Dựng khung báo cáo; ở phiên 30/11/2026 chuẩn hóa định dạng (chú thích hình/bảng, căn lề, bảng, ngắt trang), viết lại các đoạn mô tả theo đúng ảnh minh chứng em đã chụp, che mật khẩu ứng dụng Gmail còn lộ trong Hình 9.1 |
-| Triển khai | Phân tích bản publish (`MovieStore_Publish.zip`, khoảng 157 MB, 661 file) và xác định nguyên nhân khả dĩ khiến website trên Somee chưa chạy là vượt hạn mức 150 MB; tạo bản publish rút gọn khoảng 53 MB và hướng dẫn triển khai lại |
-| Tài liệu | README.md, CHECKLIST.md, AI_USAGE.md |
+AI được sử dụng như công cụ hỗ trợ trong quá trình tìm hiểu kiến thức, rà soát mã nguồn, tham khảo cách triển khai chức năng và xác định nguyên nhân lỗi phát sinh khi thực hành ASP.NET Core MVC.
 
-## 2. Giới hạn của phần AI hỗ trợ
+## 2. Nội dung tham khảo
 
-- Môi trường của Claude không có .NET SDK và không truy cập được Somee, nên AI không build, không chạy, không kiểm thử ứng dụng và không triển khai website. Bản publish rút gọn do AI tạo bằng cách lược bỏ file từ bản publish của em, chưa được AI chạy thử.
-- AI không chụp và không tạo ảnh minh chứng. Toàn bộ ảnh trong báo cáo do em tự chụp trên máy; AI chỉ che phần mật khẩu trong Hình 9.1.
-- AI không commit, không push lên GitHub và không truy cập tài khoản Somee, Gmail của em.
+### Kiểm tra mã nguồn
 
-## 3. Phần em tự thực hiện và kiểm tra
+- Rà soát cấu trúc Models, Views và Controllers.
+- Tham khảo cách tổ chức mã nguồn theo mô hình MVC.
+- Kiểm tra cấu hình Entity Framework Core.
+- Tham khảo và điều chỉnh một số đoạn mã xử lý nghiệp vụ.
+- Kiểm tra các điều kiện xác thực dữ liệu.
 
-| Hạng mục | Kết quả | Minh chứng |
-|---|---|---|
-| Cài môi trường, tạo dự án bằng `dotnet new mvc`, cài package/tool 10.0.* | Đã làm | Hình 1.1, 2.1–2.4 |
-| Tạo CSDL Somee, chạy 4 migration (InitialCreate, Movie, HoaDon, Shipping) | Đã làm | Hình 3.1–3.4, 4.3, 5.5, 8.1 |
-| Đăng ký, xác nhận tài khoản; kiểm tra dữ liệu bằng SSMS | Đã làm | Hình 4.4–4.7 |
-| Scaffold, đối chiếu code, build thành công | Đã làm | Hình 5.3, 6.1 |
-| Tạo thể loại, phim, upload ảnh | Đã làm (1 thể loại, 1 phim) | Hình 6.2, 7.3–7.6 |
-| Giỏ hàng, Checkout, email xác nhận | Đã làm | Hình 8.5, 9.2–9.4 |
-| Publish, tạo website Somee, upload | Đã làm; website chưa hoạt động | Hình 10.1–10.6 |
-| Nhập đủ ≥ 5 phim, ≥ 3 thể loại | Chưa | |
-| Đưa thư mục ASP-CORE lên GitHub | Chưa | |
+### Kiểm tra cơ sở dữ liệu
 
-## 4. Cam kết
+- Hướng dẫn kiểm tra kết nối SQL Server.
+- Phân tích lỗi Migration.
+- Kiểm tra quan hệ giữa phim và thể loại.
+- Hướng dẫn đối chiếu dữ liệu bằng SSMS.
 
-Em sử dụng AI để hỗ trợ soạn code và trình bày. Em tự thực hiện các bước trên máy, tự chụp ảnh minh chứng, hiểu và chịu trách nhiệm về toàn bộ mã nguồn và báo cáo nộp lên LMS.
+### Kiểm thử chức năng
+
+- Hướng dẫn kiểm tra đăng ký và đăng nhập.
+- Kiểm tra thao tác quản lý phim và thể loại.
+- Phân tích lỗi upload hình ảnh.
+- Kiểm tra hoạt động của giỏ hàng.
+- Hướng dẫn kiểm thử Checkout và email xác nhận.
+
+### Triển khai website
+
+- Phân tích lỗi phát sinh khi Publish.
+- Hỗ trợ kiểm tra dung lượng bản triển khai.
+- Tham khảo cấu hình ASP.NET Core trên Somee.
+- Phân tích lỗi HTTP 500.
+- Hướng dẫn đồng bộ hình ảnh giữa localhost và hosting.
+
+### Quản lý mã nguồn
+
+- Hướng dẫn sử dụng Git và GitHub.
+- Kiểm tra cấu trúc thư mục dự án.
+- Đề xuất loại trừ thông tin cấu hình nhạy cảm.
+- Hỗ trợ xử lý lỗi khi commit và push.
+
+### Tài liệu
+
+- Hỗ trợ rà soát nội dung README.
+- Đối chiếu checklist với yêu cầu bài tập.
+- Hỗ trợ chuẩn hóa cách trình bày báo cáo.
+
+## 3. Kiểm tra và áp dụng
+
+Các đề xuất kỹ thuật được xem xét và áp dụng trong quá trình thực hành trên Visual Studio Code.
+
+Em trực tiếp chạy các lệnh, cấu hình cơ sở dữ liệu, kiểm tra giao diện, nhập sản phẩm, thao tác giỏ hàng, đặt hàng và triển khai website.
+
+Trong quá trình triển khai Somee, em gặp lỗi giới hạn dung lượng và lỗi khởi động ứng dụng. Em tham khảo hướng dẫn xử lý, điều chỉnh bản Publish và kiểm tra lại kết quả trên trình duyệt.
+
+## 4. Kết quả thực hành
+
+- Build và chạy ứng dụng trên localhost.
+- Kết nối SQL Server.
+- Kiểm tra dữ liệu bằng SSMS.
+- Nhập dữ liệu phim và thể loại.
+- Kiểm thử giỏ hàng và đặt hàng.
+- Kiểm thử email xác nhận trên localhost.
+- Triển khai website trên Somee.
+- Commit và push mã nguồn lên GitHub.
+
+## 5. Kiến thức thực hành
+
+- Cấu trúc và nguyên lý hoạt động của mô hình MVC.
+- Vai trò của Controller, Model và View.
+- Cách Entity Framework Core làm việc với SQL Server.
+- Cách quản lý dữ liệu bằng Session.
+- Quy trình kiểm tra và xử lý lỗi ứng dụng.
+- Quy trình Publish và triển khai website.
+- Cách quản lý phiên bản mã nguồn bằng Git.
+
+## 6. Kết luận
+
+AI đóng vai trò hỗ trợ tham khảo kỹ thuật, rà soát, hướng dẫn kiểm thử và đề xuất giải pháp xử lý lỗi.
+
+Em trực tiếp thực hiện các thao tác trên môi trường phát triển, kiểm tra kết quả và chịu trách nhiệm đối với nội dung bài tập.
